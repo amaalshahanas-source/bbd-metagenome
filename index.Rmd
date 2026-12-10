@@ -1,6 +1,6 @@
 ---
 title: "The Metagenome of Black Band Disease"
-author: "Your Name"
+author: "Amal Shahanas"
 date: "`r Sys.Date()`"
 output:
   html_document:
@@ -28,6 +28,15 @@ fix any errors there.
 
 If you add a step file, add a heading and a child chunk for it below.
 -->
+# Background
+
+Black Band Disease (BBD) is a microbial disease that affects corals in tropical reef ecosystems. It is characterised by a dark microbial band that moves across the coral surface, causing tissue damage and mortality.
+
+The microbial community associated with BBD includes cyanobacteria, sulfate-reducing bacteria, sulfur-oxidising bacteria and other microorganisms. Cyanobacteria contribute to photosynthesis, while sulfur-cycling bacteria influence the chemical conditions within the microbial mat. Oxygen depletion and hydrogen sulfide production can contribute to coral tissue damage.
+
+Metagenomic analysis allows us to investigate the diversity and potential functions of these microorganisms without growing them individually in a laboratory.
+
+This study aims to investigate the microbial composition and potential metabolic pathways associated with Black Band Disease, with particular attention to photosynthesis and sulfur metabolism.
 
 # Assembly
 
@@ -58,3 +67,141 @@ If you add a step file, add a heading and a child chunk for it below.
 
 ```{r, child = "06_metabolic_pathways.Rmd"}
 ```
+# Results
+
+## Microbial community composition
+The taxonomic analysis using GTDB-Tk identified several
+bacterial groups within the Black Band Disease microbial
+community. These included Campylobacterota, Bacteroidota,
+Firmicutes_A, Desulfobacterota and Desulfobacterota_I.
+
+Campylobacterota was the most frequently identified phylum
+among the 12 selected genome bins. One bin, metabat.10,
+remained unclassified due to insufficient sequence information.
+
+Cyanobacteria was also identified in an additional genome
+bin, metabat.26. The presence of these diverse bacterial
+groups suggests that the microbial community has the
+potential to perform different ecological and metabolic
+functions.
+## Genome quality assessment
+
+A total of 12 genome bins were selected using a completeness threshold greater than 15%. Genome completeness ranged from 15.52% to 54.72%, while contamination ranged from 0% to 1.75%.
+
+The highest completeness was observed in metabat.5 (54.72%). Although contamination was low, the relatively low completeness of the genome bins may limit the detection of genes and metabolic pathways.
+```{r genome-quality-plot, echo=FALSE, fig.width=9, fig.height=5}
+quality <- data.frame(
+  Bin = c("5","35","38","47","29","40",
+          "28","16","51","3","62","10"),
+  Completeness = c(54.72,30.47,29.31,28.95,
+                   28.82,23.98,23.21,21.55,
+                   18.40,16.55,16.54,15.52)
+)
+
+barplot(
+  quality$Completeness,
+  names.arg = quality$Bin,
+  col = "steelblue",
+  ylim = c(0,100),
+  xlab = "Genome bin",
+  ylab = "Completeness (%)",
+  main = "Genome completeness of BBD microbial bins"
+)
+
+abline(h = 15, col = "red", lty = 2)
+```
+
+**Figure 1.** Genome completeness of the 12 selected
+microbial bins. The red dashed line represents the
+15% completeness threshold.
+## Photosynthesis pathways
+MinPath identified evidence of photosynthesis light reactions
+(PWY-101) in four analysed sequences. The Cyanobacteria bin
+metabat.26 contained all four required enzyme families,
+while contig_328, metabat.28 and metabat.3 contained only
+one enzyme family each.
+
+MinPath predicted the pathway in metabat.26 and metabat.3.
+However, metabat.26 and contig_328 were outside the 12
+CheckM-selected bins and were examined separately.
+These findings suggest potential photosynthetic activity
+within the Black Band Disease microbial community.
+
+## Sulfur metabolism pathways
+Evidence of the tetrathionate reduction pathway (PWY-5360)
+was detected in metabat.40 and metabat.62. Both genome
+bins belonged to the phylum Campylobacterota.
+
+Each bin contained one of the three required enzyme
+families. However, MinPath did not predict the complete
+pathway in either bin. This suggests limited evidence
+of sulfur metabolism through this particular pathway.
+The incomplete nature of the recovered genomes may
+have restricted the detection of additional enzymes.
+
+# Discussion
+The results demonstrate the diversity of the microbial
+community associated with Black Band Disease. The
+identification of Cyanobacteria and photosynthesis-related
+enzymes supports the potential role of photosynthetic
+microorganisms within the microbial mat.
+
+Evidence of sulfur metabolism was also detected in
+two genome bins. Sulfur cycling is important in Black
+Band Disease because the production of hydrogen sulfide
+can contribute to coral tissue damage. However, the
+complete tetrathionate reduction pathway was not
+predicted in either bin.
+
+A major limitation of this analysis was the relatively
+low completeness of the recovered genomes. Missing
+genetic information may have affected taxonomic
+classification and metabolic pathway prediction.
+Therefore, the absence of certain enzymes does not
+necessarily indicate the absence of a metabolic pathway.
+
+Overall, the findings provide insight into the potential
+metabolic functions of the microbial community, although
+further analysis is required to confirm actual metabolic
+activity.
+# Conclusion
+This study investigated the microbial composition and
+potential metabolic functions of Black Band Disease
+using metagenomic analysis. Several bacterial groups
+were identified, along with genes associated with
+photosynthesis and sulfur metabolism.
+
+The findings highlight the potential contribution of
+microbial interactions to coral disease development.
+However, low genome completeness limited the
+identification of metabolic pathways. Further research
+using more complete genome sequences would improve
+our understanding of the microbial processes associated
+with Black Band Disease.
+# References
+- Richardson, L. L. (2004). Black band disease.
+  In Coral Health and Disease. Springer.
+
+- Kolmogorov, M. et al. (2019). Assembly of long,
+  error-prone reads using repeat graphs.
+  Nature Biotechnology, 37, 540–546.
+
+- Kang, D. D. et al. (2019). MetaBAT 2: an adaptive
+  binning algorithm for robust and efficient genome
+  reconstruction from metagenome assemblies. PeerJ, 7, e7359.
+
+- Parks, D. H. et al. (2015). CheckM: assessing the
+  quality of microbial genomes recovered from isolates,
+  single cells, and metagenomes. Genome Research, 25, 1043–1055.
+
+- Chaumeil, P. A. et al. (2020). GTDB-Tk: a toolkit
+  to classify genomes with the Genome Taxonomy Database.
+  Bioinformatics, 36, 1925–1927.
+
+- Seemann, T. (2014). Prokka: rapid prokaryotic genome
+  annotation. Bioinformatics, 30, 2068–2069.
+
+- Ye, Y. and Doak, T. G. (2009). A parsimony approach
+  to biological pathway reconstruction/inference for
+  genomes and metagenomes. PLOS Computational Biology,
+  5, e1000465.

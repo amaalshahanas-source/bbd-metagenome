@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Metabolic Pathways"
-author: "Your Name"
+author: "Amal Shahanas"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,35 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Metabolic pathways inferred from the Prokka annotations with MinPath. Commands for this step were run in `minpath/`.
+## Purpose of metabolic pathway analysis
+
+MinPath predicts potential metabolic pathways based on the enzymes identified within microbial genomes. This helps us understand the possible metabolic functions of microorganisms associated with Black Band Disease.
+
+## Processing method
+
+The Prokka annotation results for metabat.5 were processed to extract enzyme commission (EC) numbers using the awk command.
+
+The extracted enzyme information was saved as metabat.5.ec and analysed using MinPath.
+
+## Preliminary results
+
+The initial MinPath analysis of metabat.5 was completed successfully and generated metabolic pathway reports.
+
+Further analysis will investigate photosynthesis and sulfur metabolism across the 12 selected genome bins.
+MinPath analysis was completed using the EC numbers
+extracted from the Prokka annotation files.
+
+The generated pathway reports were examined for
+photosynthesis light reactions (PWY-101) and
+tetrathionate reduction (PWY-5360).
+
+The results were compared with the taxonomic
+classification and genome quality information to
+investigate the potential metabolic functions of
+the Black Band Disease microbial community.
+
+The low completeness of the recovered genomes
+was considered when interpreting the results.
+### Relationship Between Taxonomy and Metabolic Pathways
+
+GTDB-Tk classified genome bin 3 within the phylum Firmicutes_A, with no genus-level assignment. Although MinPath predicted the photosynthesis light reactions pathway (PWY-101) in this bin, the taxonomic classification does not independently confirm photosynthetic capability. Low genome completeness, shared enzyme functions and limitations in pathway prediction should be considered when interpreting this result. Further investigation is required to confirm its functional role within the Black Band Disease microbial community.

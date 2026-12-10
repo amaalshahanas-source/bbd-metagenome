@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Taxonomy"
-author: "Your Name"
+author: "Amal Shahanas"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,27 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
+## Purpose of taxonomic classification
+
+GTDB-Tk is used to classify microbial genomes and identify the taxonomic groups present within the Black Band Disease community.
+
+## Processing method
+
+The selected genome bins were prepared for taxonomic classification. A shell script named run_gtdbtk.sh was created and submitted to the server using SLURM.
+
+The analysis was submitted as job 787, requesting two CPUs and 56 GB of memory.
+
+## Results
+
+GTDB-Tk completed successfully as SLURM job 787.
+The taxonomy summary file was copied into the gtdbtk
+directory for further analysis.
+
+The results identified several bacterial phyla, including
+Campylobacterota, Bacteroidota and Desulfobacterota.
+One selected genome bin, metabat.10, remained unclassified
+due to insufficient sequence information.
+
+Two additional sequences were present in the taxonomy
+input and were considered separately from the 12
+CheckM-selected genome bins.
